@@ -1,122 +1,96 @@
 /* =========================================================
    MAIN APPLICATION ORCHESTRATOR (app.js)
-   Connects matrix.js, rabbit.js, and puzzles.js together.
    ========================================================= */
 
-(() => {
-  let initialized = false;
-
-  document.addEventListener('DOMContentLoaded', () => {
-    if (initialized) return;
-    initialized = true;
-
-    MatrixRain.init();
-    WhiteRabbit.init();
-
-    const stages = [
-      document.getElementById('stage-0'),
-      document.getElementById('stage-1'),
-      document.getElementById('stage-2'),
-      document.getElementById('stage-3'),
-      document.getElementById('stage-4')
-    ];
-    const pills = document.querySelectorAll('.step-pill');
-    const hudText = document.getElementById('hud-text');
-
-    const hudLabels = [
-      'SIGNAL: INCOMING',
-      'NODE 01: RABBIT TRACE',
-      'NODE 02: BINARY SYNC',
-      'NODE 03: THE CHOICE',
-      'ACCESS GRANTED // GIFT'
-    ];
-
-    const p1 = Puzzles.initPuzzle1(() => goToStage(2));
-    const p2 = Puzzles.initPuzzle2(() => goToStage(3));
-    const p3 = Puzzles.initPuzzle3(() => goToStage(4));
-
-    function goToStage(index) {
-      stages.forEach((sec, i) => {
-        sec.classList.toggle('active', i === index);
-      });
-
-      pills.forEach((pill, i) => {
-        pill.classList.remove('active', 'done');
-        if (i < index) pill.classList.add('done');
-        if (i === index) pill.classList.add('active');
-      });
-
-      hudText.textContent = hudLabels[index] || 'MATRIX ONLINE';
-      MatrixRain.triggerSurge(1100);
-
-      if (index === 1) {
-        p1.reset();
-      } else if (index === 2) {
-        p2.reset();
-      } else if (index === 3) {
-        p3.reset();
-      }
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    if (typeof MatrixRain !== 'undefined' && MatrixRain.init) {
+      MatrixRain.init();
     }
-
-    let introRunId = 0;
-
-    function typeLine(elementId, text, runId, speed = 38) {
-      return new Promise((resolve) => {
-        const el = document.getElementById(elementId);
-        if (!el || runId !== introRunId) return resolve();
-
-        let idx = 1;
-        el.textContent = text.slice(0, idx);
-
-        if (idx >= text.length) {
-          return resolve();
-        }
-
-        const timer = setInterval(() => {
-          if (runId !== introRunId) {
-            clearInterval(timer);
-            resolve();
-            return;
-          }
-          idx++;
-          el.textContent = text.slice(0, idx);
-          if (idx >= text.length) {
-            clearInterval(timer);
-            resolve();
-          }
-        }, speed);
-      });
+    if (typeof WhiteRabbit !== 'undefined' && WhiteRabbit.init) {
+      WhiteRabbit.init();
     }
+  } catch (err) {
+    console.error('Background init error:', err);
+  }
 
-    async function runIntroSequence() {
-      introRunId++;
-      const currentRun = introRunId;
+  const stages = [
+    document.getElementById('stage-0'),
+    document.getElementById('stage-1'),
+    document.getElementById('stage-2'),
+    document.getElementById('stage-3'),
+    document.getElementById('stage-4')
+  ];
+  const pills = document.querySelectorAll('.step-pill');
+  const hudText = document.getElementById('hud-text');
 
-      ['intro-line-1', 'intro-line-2', 'intro-line-3', 'intro-line-4'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = '';
-      });
+  const hudLabels = [
+    'SIGNAL: INCOMING',
+    'NODE 01: RABBIT TRACE',
+    'NODE 02: BINARY SYNC',
+    'NODE 03: THE CHOICE',
+    'ACCESS GRANTED // GIFT'
+  ];
 
-      const actions = document.getElementById('intro-actions');
-      actions.classList.add('hidden');
-
-      await typeLine('intro-line-1', 'Wake up, Mom...', currentRun);
-      if (currentRun !== introRunId) return;
-      await typeLine('intro-line-2', 'The Matrix has a birthday message for you.', currentRun);
-      if (currentRun !== introRunId) return;
-      await typeLine('intro-line-3', 'Solve 3 security nodes to unlock your gift.', currentRun);
-      if (currentRun !== introRunId) return;
-      await typeLine('intro-line-4', 'Follow the white rabbit.', currentRun);
-      if (currentRun !== introRunId) return;
-
-      actions.classList.remove('hidden');
-    }
-
-    document.getElementById('btn-start').addEventListener('click', () => {
-      SoundFX.blip();
-      goToStage(1);
+  function goToStage(index) {
+    stages.forEach((sec, i) => {
+      if (sec) sec.classList.toggle('active', i === index);
     });
 
-    runIntroSequence();
+    pills.forEach((pill, i) => {
+      pill.classList.remove('active', 'done');
+      if (i < index) pill.classList.add('done');
+      if (i === index) pill.classList.add('active');
+    });
+
+    if (hudText) {
+      hudText.textContent = hudLabels[index] || 'MATRIX ONLINE';
+    }
+
+    if (typeof MatrixRain !== 'undefined' && MatrixRain.triggerSurge) {
+      MatrixRain.triggerSurge(1100);
+    }
+
+    if (index === 1 && p1 && p1.reset) p1.reset();
+    if (index === 2 && p2 && p2.reset) p2.reset();
+    if (index === 3 && p3 && p3.reset) p3.reset();
+  }
+
+  let p1 = null;
+  let p2 = null;
+  let p3 = null;
+
+  try {
+    p1 = Puzzles.initPuzzle1(() => goToStage(2));
+    p2 = Puzzles.initPuzzle2(() => goToStage(3));
+    p3 = Puzzles.initPuzzle3(() => goToStage(4));
+  } catch (err) {
+    console.error('Puzzles init error:', err);
+  }
+
+  const lines = [
+    { id: 'intro-line-1', text: 'Wake up, Mom...' },
+    { id: 'intro-line-2', text: 'The Matrix has a birthday message for you.' },
+    { id: 'intro-line-3', text: 'Solve 3 security nodes to unlock your gift.' },
+    { id: 'intro-line-4', text: 'Follow the white rabbit.' }
+  ];
+
+  // Show text immediately so the card is never empty, then animate
+  lines.forEach((item) => {
+    const el = document.getElementById(item.id);
+    if (el) el.textContent = item.text;
   });
-})();
+
+  const actions = document.getElementById('intro-actions');
+  if (actions) actions.classList.remove('hidden');
+
+  const startBtn = document.getElementById('btn-start');
+  if (startBtn) {
+    startBtn.addEventListener('click', () => {
+      if (typeof SoundFX !== 'undefined' && SoundFX.blip) {
+        SoundFX.blip();
+      }
+      goToStage(1);
+    });
+  }
+});
