@@ -59,24 +59,31 @@
     }
 
     let introRunId = 0;
-    let activeTypeTimer = null;
 
     function typeLine(elementId, text, runId, speed = 38) {
       return new Promise((resolve) => {
         const el = document.getElementById(elementId);
-        if (!el) return resolve();
-        el.textContent = '';
-        let idx = 0;
+        if (!el || runId !== introRunId) return resolve();
 
-        activeTypeTimer = setInterval(() => {
-          if (runId !== introRunId || idx >= text.length) {
-            clearInterval(activeTypeTimer);
+        let idx = 1;
+        el.textContent = text.slice(0, idx);
+
+        if (idx >= text.length) {
+          return resolve();
+        }
+
+        const timer = setInterval(() => {
+          if (runId !== introRunId) {
+            clearInterval(timer);
             resolve();
             return;
           }
-          // Slice exact prefix so characters can never double-type
-          el.textContent = text.slice(0, idx + 1);
           idx++;
+          el.textContent = text.slice(0, idx);
+          if (idx >= text.length) {
+            clearInterval(timer);
+            resolve();
+          }
         }, speed);
       });
     }
@@ -84,7 +91,6 @@
     async function runIntroSequence() {
       introRunId++;
       const currentRun = introRunId;
-      clearInterval(activeTypeTimer);
 
       ['intro-line-1', 'intro-line-2', 'intro-line-3', 'intro-line-4'].forEach((id) => {
         const el = document.getElementById(id);
