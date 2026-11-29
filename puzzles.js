@@ -155,7 +155,7 @@ const Puzzles = (() => {
   /* -------------------------------------------------------
      PUZZLE 3: The Red Pill vs Blue Pill Choice
      ------------------------------------------------------- */
-  function initPuzzle3(onSolved) {
+ function initPuzzle3(onSolved) {
     const blueBtn = document.getElementById('blue-pill-btn');
     const redBtn = document.getElementById('red-pill-btn');
     const feedback = document.getElementById('p3-feedback');
@@ -163,6 +163,7 @@ const Puzzles = (() => {
 
     function reset() {
       blueAttempts = 0;
+      blueBtn.classList.remove('selected');
       blueBtn.style.opacity = '1';
       blueBtn.style.transform = 'scale(1)';
       feedback.textContent = 'Choose wisely, Mom...';
@@ -170,21 +171,22 @@ const Puzzles = (() => {
 
     blueBtn.onclick = () => {
       blueAttempts++;
+      blueBtn.classList.add('selected');
       SoundFX.error();
       blueBtn.classList.remove('shake');
       void blueBtn.offsetWidth;
       blueBtn.classList.add('shake');
 
       if (blueAttempts === 1) {
-        feedback.textContent = 'Nice try! You didn’t scan a QR code just to go back to sleep 😉';
+        feedback.textContent = 'Nice try! You did not scan a QR code just to go back to sleep.';
         WhiteRabbit.say('Not that one! Take the red pill!');
       } else {
-        feedback.textContent = 'Blue pill deactivated. Truth awaits on the red pill!';
-        blueBtn.style.opacity = '0.45';
+        feedback.textContent = 'Blue pill selected—still locked! Truth awaits on the red pill.';
       }
     };
 
     redBtn.onclick = () => {
+      blueBtn.classList.remove('selected');
       SoundFX.success();
       feedback.textContent = 'WELCOME TO WONDERLAND. DECRYPTING GIFT...';
       WhiteRabbit.say('Happy Birthday! Here is your gift.');
@@ -193,6 +195,5 @@ const Puzzles = (() => {
 
     return { reset };
   }
-
   return { initPuzzle1, initPuzzle2, initPuzzle3 };
 })();
