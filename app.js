@@ -4,7 +4,7 @@
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Start binary rain & white rabbit companion
+  // 1. Start binary rain & rabbit stub
   MatrixRain.init();
   WhiteRabbit.init();
 
@@ -45,22 +45,12 @@ document.addEventListener('DOMContentLoaded', () => {
     hudText.textContent = hudLabels[index] || 'MATRIX ONLINE';
     MatrixRain.triggerSurge(1100);
 
-    // Move & prompt the White Rabbit per stage
     if (index === 1) {
-      WhiteRabbit.moveToCorner('right');
-      WhiteRabbit.say('Catch me if you can!');
       p1.reset();
     } else if (index === 2) {
-      WhiteRabbit.moveToCorner('left');
-      WhiteRabbit.say('Align the 1s and 0s!');
       p2.reset();
     } else if (index === 3) {
-      WhiteRabbit.moveToCorner('center');
-      WhiteRabbit.say('Red pill or blue pill?');
       p3.reset();
-    } else if (index === 4) {
-      WhiteRabbit.moveToCorner('right');
-      WhiteRabbit.say('Happy Birthday, Mom! ♥', 5000);
     }
   }
 
@@ -84,14 +74,12 @@ document.addEventListener('DOMContentLoaded', () => {
   async function runIntroSequence() {
     const actions = document.getElementById('intro-actions');
     actions.classList.add('hidden');
-    WhiteRabbit.moveToCorner('left');
 
     await typeLine('intro-line-1', 'Wake up, Mom...');
     await typeLine('intro-line-2', 'The Matrix has a birthday message for you.');
     await typeLine('intro-line-3', 'Solve 3 security nodes to unlock your gift.');
     await typeLine('intro-line-4', 'Follow the white rabbit.');
 
-    WhiteRabbit.say('Tap the button to begin!', 4000);
     actions.classList.remove('hidden');
   }
 
@@ -99,12 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-start').addEventListener('click', () => {
     SoundFX.blip();
     goToStage(1);
-  });
-
-  document.getElementById('btn-replay').addEventListener('click', () => {
-    SoundFX.blip();
-    goToStage(0);
-    runIntroSequence();
   });
 
   // Launch intro
