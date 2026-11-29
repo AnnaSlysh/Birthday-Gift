@@ -7,15 +7,6 @@
   <link rel="stylesheet" href="design.css" />
 </head>
 <body>
-  <!-- Binary Matri<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Wake Up... | Follow The White Rabbit</title>
-  <link rel="stylesheet" href="design.css" />
-</head>
-<body>
   <!-- Binary Matrix Rain Canvas (0s and 1s only) -->
   <canvas id="matrix-rain"></canvas>
   <div class="crt-overlay"></div>
@@ -44,12 +35,12 @@
         <span class="tag">// INCOMING TRANSMISSION</span>
       </div>
       <div class="typewriter-box">
-        <p id="intro-line-1" class="term-line"></p>
-        <p id="intro-line-2" class="term-line"></p>
-        <p id="intro-line-3" class="term-line"></p>
-        <p id="intro-line-4" class="term-line highlight"></p>
+        <p id="intro-line-1" class="term-line">Wake up, Mom...</p>
+        <p id="intro-line-2" class="term-line">The Matrix has a birthday message for you.</p>
+        <p id="intro-line-3" class="term-line">Solve 3 security nodes to unlock your gift.</p>
+        <p id="intro-line-4" class="term-line highlight">Follow the white rabbit.</p>
       </div>
-      <div class="action-area hidden" id="intro-actions">
+      <div class="action-area" id="intro-actions">
         <button id="btn-start" class="matrix-btn primary-btn">
           FOLLOW THE WHITE RABBIT &rarr;
         </button>
@@ -169,176 +160,6 @@
 
         <div class="divider-line"></div>
         <p class="poem-signature">With all my love, always. &hearts;</p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Modular Scripts -->
-  <script src="matrix.js"></script>
-  <script src="rabbit.js"></script>
-  <script src="puzzles.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>x Rain Canvas (0s and 1s only) -->
-  <canvas id="matrix-rain"></canvas>
-  <div class="crt-overlay"></div>
-
-  <!-- Top Status Bar -->
-  <header class="hud-bar">
-    <div class="hud-status">
-      <span class="pulse-dot"></span>
-      <span id="hud-text">SIGNAL: ENCRYPTED</span>
-    </div>
-    <div class="hud-progress">
-      <span class="step-pill active" data-step="0">00</span>
-      <span class="step-pill" data-step="1">01</span>
-      <span class="step-pill" data-step="2">02</span>
-      <span class="step-pill" data-step="3">03</span>
-      <span class="step-pill" data-step="4">&#127873;</span>
-    </div>
-  </header>
-
-  <!-- Main Interactive Terminal Container -->
-  <main class="terminal-wrapper">
-
-    <!-- STAGE 0: INTRO / KNOCK KNOCK -->
-    <section id="stage-0" class="terminal-card active">
-      <div class="card-header">
-        <span class="tag">// INCOMING TRANSMISSION</span>
-      </div>
-      <div class="typewriter-box">
-        <p id="intro-line-1" class="term-line"></p>
-        <p id="intro-line-2" class="term-line"></p>
-        <p id="intro-line-3" class="term-line"></p>
-        <p id="intro-line-4" class="term-line highlight"></p>
-      </div>
-      <div class="action-area hidden" id="intro-actions">
-        <button id="btn-start" class="matrix-btn primary-btn">
-          FOLLOW THE WHITE RABBIT &rarr;
-        </button>
-      </div>
-    </section>
-
-    <!-- STAGE 1: PUZZLE 1 - CATCH THE WHITE RABBIT -->
-    <section id="stage-1" class="terminal-card">
-      <div class="card-header">
-        <span class="tag">// NODE 01 OF 03: SIGNAL TRACE</span>
-        <span class="counter" id="p1-counter">0 / 3</span>
-      </div>
-      <h2 class="stage-title">Catch the White Rabbit</h2>
-      <p class="stage-desc">The rabbit is slipping between data nodes. Tap it <strong>3 times</strong> to lock onto its trail.</p>
-
-      <div id="rabbit-arena" class="arena-box">
-        <div class="grid-bg"></div>
-        <button id="target-rabbit" class="target-rabbit-btn" aria-label="Catch the white rabbit">
-          <img src="./White Rabbit.png" alt="Catch the White Rabbit" class="target-rabbit-img" />
-        </button>
-      </div>
-      <p id="p1-feedback" class="feedback-msg">Waiting for neural lock...</p>
-    </section>
-
-    <!-- STAGE 2: PUZZLE 2 - FREQUENCY ALIGNMENT -->
-    <section id="stage-2" class="terminal-card">
-      <div class="card-header">
-        <span class="tag">// NODE 02 OF 03: CIPHER SYNC</span>
-        <span class="counter" id="p2-status">LOCKED</span>
-      </div>
-      <h2 class="stage-title">Align the Binary Key</h2>
-      <p class="stage-desc">Tap each rotating ring until all three align on the target code: <strong class="code-target">1 &bull; 0 &bull; 1</strong></p>
-
-      <div class="cipher-rack">
-        <div class="dial-unit">
-          <span class="dial-label">BIT A</span>
-          <button class="dial-btn" id="dial-0" data-index="0">0</button>
-          <span class="dial-goal">TARGET: 1</span>
-        </div>
-        <div class="dial-unit">
-          <span class="dial-label">BIT B</span>
-          <button class="dial-btn" id="dial-1" data-index="1">1</button>
-          <span class="dial-goal">TARGET: 0</span>
-        </div>
-        <div class="dial-unit">
-          <span class="dial-label">BIT C</span>
-          <button class="dial-btn" id="dial-2" data-index="2">0</button>
-          <span class="dial-goal">TARGET: 1</span>
-        </div>
-      </div>
-
-      <p id="p2-feedback" class="feedback-msg">Tap each bit to shift its state.</p>
-    </section>
-
-    <!-- STAGE 3: PUZZLE 3 - THE CHOICE (RED PILL / BLUE PILL) -->
-    <section id="stage-3" class="terminal-card">
-      <div class="card-header">
-        <span class="tag">// NODE 03 OF 03: FINAL GATEWAY</span>
-        <span class="counter">DECISION</span>
-      </div>
-      <h2 class="stage-title">One Final Choice</h2>
-      <p class="stage-desc">
-        &ldquo;Take the <strong>blue pill</strong> and the story ends back in your bed.
-        Take the <strong>red pill</strong> and you stay in Wonderland, seeing how deep the rabbit hole goes.&rdquo;
-      </p>
-
-      <div class="pill-arena">
-        <button id="blue-pill-btn" class="pill-btn blue-pill">
-          <span class="pill-capsule"></span>
-          <span>BLUE PILL</span>
-        </button>
-        <button id="red-pill-btn" class="pill-btn red-pill">
-          <span class="pill-capsule"></span>
-          <span>RED PILL</span>
-        </button>
-      </div>
-      <p id="p3-feedback" class="feedback-msg">Choose wisely, Mom...</p>
-    </section>
-
-    <!-- STAGE 4: THE UNLOCKED POEM -->
-    <section id="stage-4" class="terminal-card poem-card">
-      <div class="card-header">
-        <span class="tag">// DECRYPTION COMPLETE &bull; 100%</span>
-        <span class="counter">HAPPY BIRTHDAY</span>
-      </div>
-
-      <div class="poem-container">
-        <h1 class="poem-title">For You, Mom</h1>
-        <div class="divider-line"></div>
-
-        <div id="poem-body" class="poem-body">
-          <p class="poem-stanza">
-            The laughter you so often make<br />
-            Will be the sound your dreams awake<br />
-            There is a light in you igniting<br />
-            Each time your will begins its fighting
-          </p>
-          <p class="poem-stanza">
-            Like a dreamer from a wonder<br />
-            You make each moment beam like thunder<br />
-            Like purest gold that keeps on shining<br />
-            You illuminate each day with lightning
-          </p>
-          <p class="poem-stanza">
-            There are so many sides of you<br />
-            Each day I get to find some new<br />
-            You are so solemn, yet so playful<br />
-            You are so strange and yet so graceful
-          </p>
-          <p class="poem-stanza">
-            You are a hero of your story<br />
-            You deserve so much more glory<br />
-            And all your new desired heights<br />
-            Shall always be your greenest lights
-          </p>
-        </div>
-
-        <div class="divider-line"></div>
-        <p class="poem-signature">With all my love, always. &hearts;</p>
-      </div>
-
-      <div class="action-area">
-        <button id="btn-replay" class="matrix-btn secondary-btn">
-          &#8635; REPLAY SIMULATION
-        </button>
       </div>
     </section>
 
