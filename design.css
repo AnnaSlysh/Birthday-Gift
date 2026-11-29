@@ -426,33 +426,40 @@ html, body {
   display: inline-block;
 }
 
+/* Blue Pill */
 .blue-pill {
-  background: rgba(30, 144, 255, 0.12);
+  background: rgba(30, 144, 255, 0.14);
   border: 1.5px solid var(--blue-pill);
   color: #8cc8ff;
 }
 
 .blue-pill .pill-capsule {
   background: linear-gradient(90deg, #005bb5, #4da6ff);
-  box-shadow: 0 0 12px var(--blue-pill);
+  box-shadow: 0 0 14px var(--blue-pill);
 }
 
-.blue-pill.selected,
+.blue-pill:hover,
+.blue-pill:focus-visible,
 .blue-pill:active,
-.blue-pill:focus-visible {
-  background: rgba(30, 144, 255, 0.28);
+.blue-pill.selected {
+  transform: scale(1.05);
+  background: rgba(30, 144, 255, 0.26);
   color: #e6f3ff;
   box-shadow:
-    0 0 22px rgba(30, 144, 255, 0.85),
-    inset 0 0 12px rgba(77, 166, 255, 0.5);
+    0 0 22px rgba(30, 144, 255, 0.72),
+    inset 0 0 12px rgba(77, 166, 255, 0.42);
 }
 
+.blue-pill:hover .pill-capsule,
+.blue-pill:focus-visible .pill-capsule,
+.blue-pill:active .pill-capsule,
 .blue-pill.selected .pill-capsule {
-  box-shadow: 0 0 18px #66b8ff, 0 0 28px var(--blue-pill);
+  box-shadow: 0 0 18px #66b8ff, 0 0 26px var(--blue-pill);
 }
 
+/* Red Pill */
 .red-pill {
-  background: rgba(255, 42, 85, 0.15);
+  background: rgba(255, 42, 85, 0.14);
   border: 1.5px solid var(--red-pill);
   color: #ff9eb2;
 }
@@ -462,9 +469,23 @@ html, body {
   box-shadow: 0 0 14px var(--red-pill);
 }
 
-.red-pill:hover, .red-pill:active {
+.red-pill:hover,
+.red-pill:focus-visible,
+.red-pill:active,
+.red-pill.selected {
   transform: scale(1.05);
-  box-shadow: 0 0 22px rgba(255, 42, 85, 0.55);
+  background: rgba(255, 42, 85, 0.26);
+  color: #ffe6ec;
+  box-shadow:
+    0 0 22px rgba(255, 42, 85, 0.72),
+    inset 0 0 12px rgba(255, 77, 112, 0.42);
+}
+
+.red-pill:hover .pill-capsule,
+.red-pill:focus-visible .pill-capsule,
+.red-pill:active .pill-capsule,
+.red-pill.selected .pill-capsule {
+  box-shadow: 0 0 18px #ff6685, 0 0 26px var(--red-pill);
 }
 
 .shake {

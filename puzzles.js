@@ -39,8 +39,6 @@ const SoundFX = (() => {
 })();
 
 const Puzzles = (() => {
-  let onCompleteCallback = null;
-
   /* -------------------------------------------------------
      PUZZLE 1: Catch the White Rabbit (3 taps)
      ------------------------------------------------------- */
@@ -56,8 +54,8 @@ const Puzzles = (() => {
 
     function moveTarget() {
       const padding = 36;
-      const maxX = arena.clientWidth - padding;
-      const maxY = arena.clientHeight - padding;
+      const maxX = Math.max(padding, arena.clientWidth - padding);
+      const maxY = Math.max(padding, arena.clientHeight - padding);
       const nextX = Math.max(padding, Math.floor(Math.random() * maxX));
       const nextY = Math.max(padding, Math.floor(Math.random() * maxY));
 
@@ -81,13 +79,17 @@ const Puzzles = (() => {
 
       if (catches < goal) {
         feedback.textContent = `Signal locked (${catches}/${goal})! Keep chasing...`;
-        WhiteRabbit.say('Too quick! Catch me again!');
+        if (typeof WhiteRabbit !== 'undefined' && WhiteRabbit.say) {
+          WhiteRabbit.say('Too quick! Catch me again!');
+        }
         moveTarget();
       } else {
         clearInterval(dodgeInterval);
         SoundFX.success();
         feedback.textContent = 'TRACE COMPLETE! Opening next node...';
-        WhiteRabbit.say('You caught me! Next gate unlocked.');
+        if (typeof WhiteRabbit !== 'undefined' && WhiteRabbit.say) {
+          WhiteRabbit.say('You caught me! Next gate unlocked.');
+        }
         setTimeout(() => onSolved(), 950);
       }
     };
@@ -143,7 +145,9 @@ const Puzzles = (() => {
           status.textContent = 'SYNCED';
           SoundFX.success();
           feedback.textContent = 'CIPHER MATCHED! Decrypting final layer...';
-          WhiteRabbit.say('Binary sequence verified!');
+          if (typeof WhiteRabbit !== 'undefined' && WhiteRabbit.say) {
+            WhiteRabbit.say('Binary sequence verified!');
+          }
           setTimeout(() => onSolved(), 950);
         }
       };
@@ -155,7 +159,7 @@ const Puzzles = (() => {
   /* -------------------------------------------------------
      PUZZLE 3: The Red Pill vs Blue Pill Choice
      ------------------------------------------------------- */
- function initPuzzle3(onSolved) {
+  function initPuzzle3(onSolved) {
     const blueBtn = document.getElementById('blue-pill-btn');
     const redBtn = document.getElementById('red-pill-btn');
     const feedback = document.getElementById('p3-feedback');
@@ -164,13 +168,16 @@ const Puzzles = (() => {
     function reset() {
       blueAttempts = 0;
       blueBtn.classList.remove('selected');
+      redBtn.classList.remove('selected');
       blueBtn.style.opacity = '1';
-      blueBtn.style.transform = 'scale(1)';
+      blueBtn.style.transform = '';
+      redBtn.style.transform = '';
       feedback.textContent = 'Choose wisely, Mom...';
     }
 
     blueBtn.onclick = () => {
       blueAttempts++;
+      redBtn.classList.remove('selected');
       blueBtn.classList.add('selected');
       SoundFX.error();
       blueBtn.classList.remove('shake');
@@ -179,7 +186,9 @@ const Puzzles = (() => {
 
       if (blueAttempts === 1) {
         feedback.textContent = 'Nice try! You did not scan a QR code just to go back to sleep.';
-        WhiteRabbit.say('Not that one! Take the red pill!');
+        if (typeof WhiteRabbit !== 'undefined' && WhiteRabbit.say) {
+          WhiteRabbit.say('Not that one! Take the red pill!');
+        }
       } else {
         feedback.textContent = 'Blue pill selected—still locked! Truth awaits on the red pill.';
       }
@@ -187,13 +196,17 @@ const Puzzles = (() => {
 
     redBtn.onclick = () => {
       blueBtn.classList.remove('selected');
+      redBtn.classList.add('selected');
       SoundFX.success();
       feedback.textContent = 'WELCOME TO WONDERLAND. DECRYPTING GIFT...';
-      WhiteRabbit.say('Happy Birthday! Here is your gift.');
+      if (typeof WhiteRabbit !== 'undefined' && WhiteRabbit.say) {
+        WhiteRabbit.say('Happy Birthday! Here is your gift.');
+      }
       setTimeout(() => onSolved(), 900);
     };
 
     return { reset };
   }
+
   return { initPuzzle1, initPuzzle2, initPuzzle3 };
 })();
