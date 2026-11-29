@@ -22,7 +22,7 @@
       <span class="step-pill" data-step="1">01</span>
       <span class="step-pill" data-step="2">02</span>
       <span class="step-pill" data-step="3">03</span>
-      <span class="step-pill" data-step="4">🎁</span>
+      <span class="step-pill" data-step="4">&#127873;</span>
     </div>
   </header>
 
@@ -30,27 +30,7 @@
   <div id="rabbit-layer" aria-hidden="true">
     <div id="white-rabbit" class="rabbit-actor">
       <div class="rabbit-speech" id="rabbit-speech">Follow me...</div>
-      <svg viewBox="0 0 120 120" class="rabbit-svg">
-        <!-- Back Ear -->
-        <path d="M52 46 C44 18, 52 6, 59 12 C64 17, 62 34, 60 46 Z" fill="#d9ffe6" stroke="#00ff41" stroke-width="2.5"/>
-        <!-- Front Ear -->
-        <path d="M64 46 C62 15, 73 4, 79 11 C84 17, 76 35, 71 47 Z" fill="#ffffff" stroke="#00ff41" stroke-width="2.5"/>
-        <!-- Tail -->
-        <circle cx="28" cy="82" r="9" fill="#ffffff" stroke="#00ff41" stroke-width="2.5"/>
-        <!-- Body -->
-        <ellipse cx="52" cy="80" rx="22" ry="17" fill="#ffffff" stroke="#00ff41" stroke-width="2.5"/>
-        <!-- Hind Leg -->
-        <ellipse cx="42" cy="94" rx="13" ry="6" fill="#e6fff0" stroke="#00ff41" stroke-width="2.5"/>
-        <!-- Front Paw -->
-        <ellipse cx="67" cy="95" rx="8" ry="5" fill="#ffffff" stroke="#00ff41" stroke-width="2.5"/>
-        <!-- Head -->
-        <circle cx="70" cy="58" r="16" fill="#ffffff" stroke="#00ff41" stroke-width="2.5"/>
-        <!-- Glowing Eye -->
-        <circle cx="76" cy="55" r="2.8" fill="#00ff41"/>
-        <circle cx="77" cy="54" r="1" fill="#041108"/>
-        <!-- Nose -->
-        <circle cx="85" cy="59" r="2.2" fill="#ff4d6d"/>
-      </svg>
+      <img src="./White Rabbit.png" alt="White Rabbit" class="rabbit-img" />
     </div>
   </div>
 
@@ -83,11 +63,11 @@
       </div>
       <h2 class="stage-title">Catch the White Rabbit</h2>
       <p class="stage-desc">The rabbit is slipping between data nodes. Tap it <strong>3 times</strong> to lock onto its trail.</p>
-      
+
       <div id="rabbit-arena" class="arena-box">
         <div class="grid-bg"></div>
         <button id="target-rabbit" class="target-rabbit-btn" aria-label="Catch the white rabbit">
-          🐇
+          <img src="./White Rabbit.png" alt="Catch the White Rabbit" class="target-rabbit-img" />
         </button>
       </div>
       <p id="p1-feedback" class="feedback-msg">Waiting for neural lock...</p>
@@ -131,8 +111,8 @@
       </div>
       <h2 class="stage-title">One Final Choice</h2>
       <p class="stage-desc">
-        "You take the <strong>blue pill</strong>—the story ends, you wake up in your bed and believe whatever you want to believe. 
-        You take the <strong>red pill</strong>—you stay in Wonderland, and I show you how deep the rabbit hole goes."
+        &ldquo;Take the <strong>blue pill</strong> and the story ends back in your bed.
+        Take the <strong>red pill</strong> and you stay in Wonderland, seeing how deep the rabbit hole goes.&rdquo;
       </p>
 
       <div class="pill-arena">
