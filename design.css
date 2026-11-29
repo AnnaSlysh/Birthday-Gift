@@ -1,0 +1,525 @@
+/* =========================================================
+   MATRIX BIRTHDAY EXPERIENCE - STYLESHEET (design.css)
+   ========================================================= */
+
+:root {
+  --bg-black: #020804;
+  --panel-bg: rgba(4, 18, 9, 0.88);
+  --matrix-green: #00ff41;
+  --matrix-dim: #008f11;
+  --matrix-dark: #003b00;
+  --text-light: #d8ffe2;
+  --red-pill: #ff2a55;
+  --blue-pill: #1e90ff;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-black);
+  color: var(--matrix-green);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* Fullscreen Binary Matrix Rain */
+#matrix-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  display: block;
+}
+
+/* Subtle CRT Scanline Effect */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.28) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Top HUD Progress Bar */
+.hud-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  background: rgba(2, 10, 4, 0.85);
+  border-bottom: 1px solid var(--matrix-dark);
+  backdrop-filter: blur(6px);
+  font-size: 0.78rem;
+}
+
+.hud-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 1px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--matrix-green);
+  box-shadow: 0 0 8px var(--matrix-green);
+  animation: pulse 1.4s infinite;
+}
+
+.hud-progress {
+  display: flex;
+  gap: 6px;
+}
+
+.step-pill {
+  padding: 3px 7px;
+  border: 1px solid var(--matrix-dark);
+  border-radius: 4px;
+  color: var(--matrix-dim);
+  font-size: 0.72rem;
+  transition: all 0.3s ease;
+}
+
+.step-pill.active {
+  border-color: var(--matrix-green);
+  color: var(--bg-black);
+  background: var(--matrix-green);
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
+}
+
+.step-pill.done {
+  border-color: var(--matrix-green);
+  color: var(--matrix-green);
+}
+
+/* Floating Hopping White Rabbit Companion */
+#rabbit-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: hidden;
+}
+
+.rabbit-actor {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  width: 78px;
+  height: 78px;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 8px rgba(0, 255, 65, 0.55));
+}
+
+.rabbit-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rabbit-actor.hop .rabbit-svg {
+  animation: rabbitHop 0.45s ease-out;
+}
+
+.rabbit-speech {
+  position: absolute;
+  bottom: 76px;
+  left: 50%;
+  transform: translateX(-35%);
+  background: rgba(3, 18, 8, 0.95);
+  border: 1px solid var(--matrix-green);
+  color: var(--text-light);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.35);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.rabbit-speech.visible {
+  opacity: 1;
+}
+
+/* Main Terminal Card Layout */
+.terminal-wrapper {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 76px 16px 110px;
+}
+
+.terminal-card {
+  display: none;
+  width: 100%;
+  max-width: 520px;
+  background: var(--panel-bg);
+  border: 1px solid var(--matrix-green);
+  border-radius: 10px;
+  padding: 24px 20px;
+  box-shadow:
+    0 0 25px rgba(0, 255, 65, 0.18),
+    inset 0 0 20px rgba(0, 255, 65, 0.06);
+  backdrop-filter: blur(8px);
+  animation: cardFadeIn 0.5s ease forwards;
+}
+
+.terminal-card.active {
+  display: block;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--matrix-dim);
+  border-bottom: 1px solid var(--matrix-dark);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.counter {
+  color: var(--matrix-green);
+  font-weight: bold;
+}
+
+.stage-title {
+  font-size: 1.35rem;
+  color: var(--text-light);
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+  margin-bottom: 10px;
+}
+
+.stage-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #a8e6b8;
+  margin-bottom: 20px;
+}
+
+/* Typewriter Intro Lines */
+.typewriter-box {
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.term-line.highlight {
+  color: var(--text-light);
+  font-weight: bold;
+  text-shadow: 0 0 10px var(--matrix-green);
+}
+
+/* Buttons */
+.action-area {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.action-area.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.matrix-btn {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.primary-btn {
+  background: rgba(0, 255, 65, 0.14);
+  color: var(--matrix-green);
+  border: 1.5px solid var(--matrix-green);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.25);
+}
+
+.primary-btn:hover, .primary-btn:active {
+  background: var(--matrix-green);
+  color: var(--bg-black);
+  box-shadow: 0 0 22px rgba(0, 255, 65, 0.75);
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--matrix-dim);
+  border: 1px solid var(--matrix-dim);
+  font-size: 0.8rem;
+  padding: 10px 16px;
+}
+
+.secondary-btn:hover {
+  color: var(--matrix-green);
+  border-color: var(--matrix-green);
+}
+
+/* Puzzle 1: Rabbit Chase Arena */
+.arena-box {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border: 1px solid var(--matrix-dim);
+  border-radius: 8px;
+  background: rgba(0, 12, 4, 0.9);
+  overflow: hidden;
+}
+
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 65, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 65, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.target-rabbit-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(0, 255, 65, 0.15);
+  border: 1.5px solid var(--matrix-green);
+  font-size: 1.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+  transition: top 0.35s ease, left 0.35s ease, transform 0.15s ease;
+}
+
+.target-rabbit-btn:active {
+  transform: translate(-50%, -50%) scale(0.88);
+}
+
+/* Puzzle 2: Binary Cipher Dials */
+.code-target {
+  color: var(--text-light);
+  background: rgba(0, 255, 65, 0.15);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.cipher-rack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.dial-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border: 1px solid var(--matrix-dark);
+  border-radius: 8px;
+  background: rgba(0, 15, 5, 0.7);
+}
+
+.dial-label, .dial-goal {
+  font-size: 0.7rem;
+  color: var(--matrix-dim);
+}
+
+.dial-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  border: 2px solid var(--matrix-dim);
+  background: #031207;
+  color: var(--matrix-green);
+  font-family: var(--font-mono);
+  font-size: 1.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dial-btn.matched {
+  border-color: var(--matrix-green);
+  background: rgba(0, 255, 65, 0.2);
+  color: var(--text-light);
+  box-shadow: 0 0 16px rgba(0, 255, 65, 0.55);
+}
+
+/* Puzzle 3: Red Pill / Blue Pill */
+.pill-arena {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 24px 0 14px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  flex: 1 1 140px;
+  max-width: 185px;
+  padding: 14px 12px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-weight: bold;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pill-capsule {
+  width: 44px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.blue-pill {
+  background: rgba(30, 144, 255, 0.12);
+  border: 1.5px solid var(--blue-pill);
+  color: #8cc8ff;
+}
+
+.blue-pill .pill-capsule {
+  background: linear-gradient(90deg, #005bb5, #4da6ff);
+  box-shadow: 0 0 12px var(--blue-pill);
+}
+
+.red-pill {
+  background: rgba(255, 42, 85, 0.15);
+  border: 1.5px solid var(--red-pill);
+  color: #ff9eb2;
+}
+
+.red-pill .pill-capsule {
+  background: linear-gradient(90deg, #b30024, #ff4d70);
+  box-shadow: 0 0 14px var(--red-pill);
+}
+
+.red-pill:hover, .red-pill:active {
+  transform: scale(1.05);
+  box-shadow: 0 0 22px rgba(255, 42, 85, 0.55);
+}
+
+.shake {
+  animation: shakeAnim 0.4s ease;
+}
+
+/* Feedback Line */
+.feedback-msg {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--matrix-green);
+  min-height: 1.2em;
+}
+
+/* Stage 4: Poem Reveal */
+.poem-card {
+  border-color: #66ff8c;
+  box-shadow: 0 0 35px rgba(0, 255, 65, 0.32);
+}
+
+.poem-container {
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.poem-title {
+  font-size: 1.6rem;
+  color: var(--text-light);
+  text-shadow: 0 0 12px rgba(0, 255, 65, 0.65);
+  margin-bottom: 12px;
+}
+
+.divider-line {
+  height: 1px;
+  width: 65%;
+  margin: 14px auto;
+  background: linear-gradient(90deg, transparent, var(--matrix-green), transparent);
+}
+
+.poem-body {
+  user-select: text;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 18px 0;
+  color: #e6ffec;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.poem-signature {
+  color: var(--matrix-green);
+  font-style: italic;
+  font-size: 0.92rem;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes rabbitHop {
+  0% { transform: translateY(0) scale(1, 1); }
+  40% { transform: translateY(-22px) scale(0.95, 1.08); }
+  80% { transform: translateY(2px) scale(1.06, 0.94); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shakeAnim {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-6px); }
+}

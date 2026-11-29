@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wake Up... | Follow The White Rabbit</title>
+  <link rel="stylesheet" href="design.css" />
+</head>
+<body>
+  <!-- Binary Matrix Rain Canvas (0s and 1s only) -->
+  <canvas id="matrix-rain"></canvas>
+  <div class="crt-overlay"></div>
+
+  <!-- Top Status Bar -->
+  <header class="hud-bar">
+    <div class="hud-status">
+      <span class="pulse-dot"></span>
+      <span id="hud-text">SIGNAL: ENCRYPTED</span>
+    </div>
+    <div class="hud-progress">
+      <span class="step-pill active" data-step="0">00</span>
+      <span class="step-pill" data-step="1">01</span>
+      <span class="step-pill" data-step="2">02</span>
+      <span class="step-pill" data-step="3">03</span>
+      <span class="step-pill" data-step="4">🎁</span>
+    </div>
+  </header>
+
+  <!-- Hopping White Rabbit Companion -->
+  <div id="rabbit-layer" aria-hidden="true">
+    <div id="white-rabbit" class="rabbit-actor">
+      <div class="rabbit-speech" id="rabbit-speech">Follow me...</div>
+      <svg viewBox="0 0 120 120" class="rabbit-svg">
+        <!-- Back Ear -->
+        <path d="M52 46 C44 18, 52 6, 59 12 C64 17, 62 34, 60 46 Z" fill="#d9ffe6" stroke="#00ff41" stroke-width="2.5"/>
+        <!-- Front Ear -->
+        <path d="M64 46 C62 15, 73 4, 79 11 C84 17, 76 35, 71 47 Z" fill="#ffffff" stroke="#00ff41" stroke-width="2.5"/>
+        <!-- Tail -->
+        <circle cx="28" cy="82" r="9" fill="#ffffff" stroke="#00ff41" stroke-width="2.5"/>
+        <!-- Body -->
+        <ellipse cx="52" cy="80" rx="22" ry="17" fill="#ffffff" stroke="#00ff41" stroke-width="2.5"/>
+        <!-- Hind Leg -->
+        <ellipse cx="42" cy="94" rx="13" ry="6" fill="#e6fff0" stroke="#00ff41" stroke-width="2.5"/>
+        <!-- Front Paw -->
+        <ellipse cx="67" cy="95" rx="8" ry="5" fill="#ffffff" stroke="#00ff41" stroke-width="2.5"/>
+        <!-- Head -->
+        <circle cx="70" cy="58" r="16" fill="#ffffff" stroke="#00ff41" stroke-width="2.5"/>
+        <!-- Glowing Eye -->
+        <circle cx="76" cy="55" r="2.8" fill="#00ff41"/>
+        <circle cx="77" cy="54" r="1" fill="#041108"/>
+        <!-- Nose -->
+        <circle cx="85" cy="59" r="2.2" fill="#ff4d6d"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Main Interactive Terminal Container -->
+  <main class="terminal-wrapper">
+
+    <!-- STAGE 0: INTRO / KNOCK KNOCK -->
+    <section id="stage-0" class="terminal-card active">
+      <div class="card-header">
+        <span class="tag">// INCOMING TRANSMISSION</span>
+      </div>
+      <div class="typewriter-box">
+        <p id="intro-line-1" class="term-line"></p>
+        <p id="intro-line-2" class="term-line"></p>
+        <p id="intro-line-3" class="term-line"></p>
+        <p id="intro-line-4" class="term-line highlight"></p>
+      </div>
+      <div class="action-area hidden" id="intro-actions">
+        <button id="btn-start" class="matrix-btn primary-btn">
+          FOLLOW THE WHITE RABBIT &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 1: PUZZLE 1 - CATCH THE WHITE RABBIT -->
+    <section id="stage-1" class="terminal-card">
+      <div class="card-header">
+        <span class="tag">// NODE 01 OF 03: SIGNAL TRACE</span>
+        <span class="counter" id="p1-counter">0 / 3</span>
+      </div>
+      <h2 class="stage-title">Catch the White Rabbit</h2>
+      <p class="stage-desc">The rabbit is slipping between data nodes. Tap it <strong>3 times</strong> to lock onto its trail.</p>
+      
+      <div id="rabbit-arena" class="arena-box">
+        <div class="grid-bg"></div>
+        <button id="target-rabbit" class="target-rabbit-btn" aria-label="Catch the white rabbit">
+          🐇
+        </button>
+      </div>
+      <p id="p1-feedback" class="feedback-msg">Waiting for neural lock...</p>
+    </section>
+
+    <!-- STAGE 2: PUZZLE 2 - FREQUENCY ALIGNMENT -->
+    <section id="stage-2" class="terminal-card">
+      <div class="card-header">
+        <span class="tag">// NODE 02 OF 03: CIPHER SYNC</span>
+        <span class="counter" id="p2-status">LOCKED</span>
+      </div>
+      <h2 class="stage-title">Align the Binary Key</h2>
+      <p class="stage-desc">Tap each rotating ring until all three align on the target code: <strong class="code-target">1 &bull; 0 &bull; 1</strong></p>
+
+      <div class="cipher-rack">
+        <div class="dial-unit">
+          <span class="dial-label">BIT A</span>
+          <button class="dial-btn" id="dial-0" data-index="0">0</button>
+          <span class="dial-goal">TARGET: 1</span>
+        </div>
+        <div class="dial-unit">
+          <span class="dial-label">BIT B</span>
+          <button class="dial-btn" id="dial-1" data-index="1">1</button>
+          <span class="dial-goal">TARGET: 0</span>
+        </div>
+        <div class="dial-unit">
+          <span class="dial-label">BIT C</span>
+          <button class="dial-btn" id="dial-2" data-index="2">0</button>
+          <span class="dial-goal">TARGET: 1</span>
+        </div>
+      </div>
+
+      <p id="p2-feedback" class="feedback-msg">Tap each bit to shift its state.</p>
+    </section>
+
+    <!-- STAGE 3: PUZZLE 3 - THE CHOICE (RED PILL / BLUE PILL) -->
+    <section id="stage-3" class="terminal-card">
+      <div class="card-header">
+        <span class="tag">// NODE 03 OF 03: FINAL GATEWAY</span>
+        <span class="counter">DECISION</span>
+      </div>
+      <h2 class="stage-title">One Final Choice</h2>
+      <p class="stage-desc">
+        "You take the <strong>blue pill</strong>—the story ends, you wake up in your bed and believe whatever you want to believe. 
+        You take the <strong>red pill</strong>—you stay in Wonderland, and I show you how deep the rabbit hole goes."
+      </p>
+
+      <div class="pill-arena">
+        <button id="blue-pill-btn" class="pill-btn blue-pill">
+          <span class="pill-capsule"></span>
+          <span>BLUE PILL</span>
+        </button>
+        <button id="red-pill-btn" class="pill-btn red-pill">
+          <span class="pill-capsule"></span>
+          <span>RED PILL</span>
+        </button>
+      </div>
+      <p id="p3-feedback" class="feedback-msg">Choose wisely, Mom...</p>
+    </section>
+
+    <!-- STAGE 4: THE UNLOCKED POEM -->
+    <section id="stage-4" class="terminal-card poem-card">
+      <div class="card-header">
+        <span class="tag">// DECRYPTION COMPLETE &bull; 100%</span>
+        <span class="counter">HAPPY BIRTHDAY</span>
+      </div>
+
+      <div class="poem-container">
+        <h1 class="poem-title">For You, Mom</h1>
+        <div class="divider-line"></div>
+
+        <!-- ✍️ PASTE YOUR POEM HERE! Replace the lines below with your own stanzas -->
+        <div id="poem-body" class="poem-body">
+          <p class="poem-stanza">
+            In a world built of code, of shadows and light,<br />
+            Of ones and of zeros that flicker at night,<br />
+            There is one steady truth that no system can fake—<br />
+            The warmth and the wonder in all that you make.
+          </p>
+          <p class="poem-stanza">
+            No matrix could measure the heart that you share,<br />
+            The strength in your voice, or the grace in your care.<br />
+            So follow the rabbit right out of the screen,<br />
+            To the happiest birthday this world’s ever seen.
+          </p>
+        </div>
+        <!-- ✍️ END OF POEM SECTION -->
+
+        <div class="divider-line"></div>
+        <p class="poem-signature">With all my love, always. &hearts;</p>
+      </div>
+
+      <div class="action-area">
+        <button id="btn-replay" class="matrix-btn secondary-btn">
+          &#8635; REPLAY SIMULATION
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modular Scripts -->
+  <script src="matrix.js"></script>
+  <script src="rabbit.js"></script>
+  <script src="puzzles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
