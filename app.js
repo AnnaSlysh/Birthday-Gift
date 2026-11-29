@@ -54,17 +54,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Typewriter Intro Sequence
-  function typeLine(elementId, text, speed = 38) {
+  // Typewriter Intro Sequence (cancels any prior run cleanly on replay)
+  let introRunId = 0;
+  let activeTypeTimer = null;
+
+  function typeLine(elementId, text, runId, speed = 38) {
     return new Promise((resolve) => {
       const el = document.getElementById(elementId);
+      if (!el) return resolve();
       el.textContent = '';
       let idx = 0;
-      const timer = setInterval(() => {
+      activeTypeTimer = setInterval(() => {
+        if (runId !== introRunId) {
+          clearInterval(activeTypeTimer);
+          resolve();
+          return;
+        }
         el.textContent += text.charAt(idx);
         idx++;
         if (idx >= text.length) {
-          clearInterval(timer);
+          clearInterval(activeTypeTimer);
           resolve();
         }
       }, speed);
@@ -72,13 +81,26 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function runIntroSequence() {
+    introRunId++;
+    const currentRun = introRunId;
+    clearInterval(activeTypeTimer);
+
+    ['intro-line-1', 'intro-line-2', 'intro-line-3', 'intro-line-4'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = '';
+    });
+
     const actions = document.getElementById('intro-actions');
     actions.classList.add('hidden');
 
-    await typeLine('intro-line-1', 'Wake up, Mom...');
-    await typeLine('intro-line-2', 'The Matrix has a birthday message for you.');
-    await typeLine('intro-line-3', 'Solve 3 security nodes to unlock your gift.');
-    await typeLine('intro-line-4', 'Follow the white rabbit.');
+    await typeLine('intro-line-1', 'Wake up, Mom...', currentRun);
+    if (currentRun !== introRunId) return;
+    await typeLine('intro-line-2', 'The Matrix has a birthday message for you.', currentRun);
+    if (currentRun !== introRunId) return;
+    await typeLine('intro-line-3', 'Solve 3 security nodes to unlock your gift.', currentRun);
+    if (currentRun !== introRunId) return;
+    await typeLine('intro-line-4', 'Follow the white rabbit.', currentRun);
+    if (currentRun !== introRunId) return;
 
     actions.classList.remove('hidden');
   }
