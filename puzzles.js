@@ -185,7 +185,7 @@ const Puzzles = (() => {
       blueBtn.classList.add('shake');
 
       if (blueAttempts === 1) {
-        feedback.textContent = 'Nice try! You did not scan a QR code just to go back to sleep.';
+        feedback.textContent = 'System says you are still asleep! Try the red pill instead.';
         if (typeof WhiteRabbit !== 'undefined' && WhiteRabbit.say) {
           WhiteRabbit.say('Not that one! Take the red pill!');
         }
